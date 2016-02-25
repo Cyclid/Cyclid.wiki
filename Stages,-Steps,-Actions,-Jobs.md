@@ -1,4 +1,4 @@
-The user's view
+# The user's view
 
 The user's viewpoint is quite simple. A job is defined with either JSON or YAML:
 ````yaml
@@ -60,7 +60,7 @@ The Job has three main parts to it:
 
 Stages can either be previously defined Stages from the database, or defined "ad-hoc" in the Job. "Ad-hoc" stages and are not stored in the database. We'll skip Environments for now.
 
-The internal view
+#The internal view
 
 The internal relationship is more complex.
 
@@ -84,13 +84,13 @@ The process for creating a Job, and all of it's moving parts, is:
 
 From this point on the job is now asynchronous and is processed in the background. The client can poll the API to find out the latest job status, retrieve the log data etc. We'll assume the job is running locally under SideKiq:
 
-9. Request a BuildHost from the Builder, passing in the Environment that was defined as part of the Job.
-10. Create a Transport which can be used to communicate with the BuildHost.
-11. Prepare the BuildHost (calling prepare() will do things like install the list of packages etc. required for the host, as defined by the Job)
-12. Create a LogBuffer. This will store the combined log output from the job run.
-13. Un-serialize each StageView in the Job.
-14. For each StageView, un-serialize each Action: this yields an Action plugin object of some form which can be performed. Each plugin is passed the Transport & LogBuffer objects; plugins may or may not use either E.g. the 'command' plugin will use the Transport to execute a command on the BuildHost, and the output will be logged to the LogBuffer, but a notification plugin will run locally and may not log anything into the LogBuffer.
-15. Once the Stages have all run (either successfully or otherwise), the worker is finished.
+1. Request a BuildHost from the Builder, passing in the Environment that was defined as part of the Job.
+2. Create a Transport which can be used to communicate with the BuildHost.
+3. Prepare the BuildHost (calling prepare() will do things like install the list of packages etc. required for the host, as defined by the Job)
+4. Create a LogBuffer. This will store the combined log output from the job run.
+5. Un-serialize each StageView in the Job.
+6. For each StageView, un-serialize each Action: this yields an Action plugin object of some form which can be performed. Each plugin is passed the Transport & LogBuffer objects; plugins may or may not use either E.g. the 'command' plugin will use the Transport to execute a command on the BuildHost, and the output will be logged to the LogBuffer, but a notification plugin will run locally and may not log anything into the LogBuffer.
+7. Once the Stages have all run (either successfully or otherwise), the worker is finished.
 
 The worker will periodically update the JobRecord for the Job to indicate the current state. The client may (or may not be) requesting the latest job status.
 
