@@ -19,7 +19,6 @@ _Examples_
    ]
 }
 ```
-
 ```json
 {
  "name" : "success_notifier",
@@ -36,7 +35,18 @@ _Examples_
    ]
 }
 ```
-
+```yaml
+---
+  name: "success_notifier"
+  version: "1.2.3"
+  steps: 
+    - 
+      action: "slack_notification"
+      message: "Everything is fine"
+    - 
+      action: "sensu_alert"
+      status: 0
+```
 ## Step
 
 * action : *Required* : Name of the action to run. The name must map to an available Action plugin.
@@ -72,7 +82,6 @@ _Examples_
    ]
 }
 ```
-
 ```json
 {
    "name" : "larger example",
@@ -107,4 +116,29 @@ _Examples_
       }
    ]
 }
+```
+```yaml
+---
+  name: "larger example"
+  environment: 
+    os: "ubuntu_14_04"
+    packages: 
+      - "build-essential"
+      - "cmake"
+  stages: 
+    - 
+      name: "prepare"
+      steps: 
+        - 
+          action: "command"
+          cmd: "make deps"
+  sequence: 
+    - 
+      stage: "prepare"
+      on_failure: "failure"
+      on_success: "build"
+    - 
+      stage: "build"
+      on_failure: "failure"
+      on_success: "success"
 ```
