@@ -9,7 +9,6 @@ _Examples_
 ```json
 {
  "name" : "example",
- "version" : "1.0.0",
  "steps" : [
      {
        "action" : "command",
