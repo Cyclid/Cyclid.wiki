@@ -141,3 +141,6 @@ _Examples_
       on_failure: "failure"
       on_success: "success"
 ```
+## Environment
+
+os : *Required* : The base operating system name & version to use for the build host.
