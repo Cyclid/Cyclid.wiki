@@ -116,3 +116,7 @@ class Example < Api
   end
 end
 ```
+
+# Issues
+
+[#14 : Make plugin configs available to non-API plugins](https://github.com/Liqwyd/Cyclid/issues/14)
