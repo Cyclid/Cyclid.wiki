@@ -110,7 +110,7 @@ class Example < Api
       schema << { name: 'wax',
                   type: 'boolean',
                   default: true,
-                  description: 'Whether to apply wax (true) or buff the wax off (false)'}
+                  description: 'Whether to apply wax (true) or buff the wax off (false)' }
       schema
     end
   end
