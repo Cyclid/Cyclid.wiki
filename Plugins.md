@@ -21,7 +21,7 @@ defines an action that will use the "command" plugin to run a command on the bui
 
 # API
 
-API plugins can extend the Cyclid API to provide additional functionality E.g. a callback endpoint for Github, or a chatbot integration. API plugins are some of the most complex Cyclid plugins.
+API plugins can extend the Cyclid API to provide additional functionality E.g. a callback endpoint for Github, or a chatbot integration. [API plugins are some of the most complex](https://github.com/Liqwyd/Cyclid/wiki/API-plugins) Cyclid plugins.
 
 # Builder
 
