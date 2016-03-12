@@ -88,3 +88,31 @@ Returns a sensible default configuration, as a hash. The absolute minimum defaul
 ## config_schema
 
 Returns the schema definition for the configuration (See above), as a hash.
+
+# Implementing configuration in a plugin
+
+Every plugin has an API endpoint for configuration data. If the plugin does not implement any callbacks, the plugin will simply have an empty configuration and any changes will be ignored.
+
+A plugin which wishes to implement a configuration must provide implementations of the `update_config`, `default_config` and `config_schema` methods.
+```ruby
+class Example < Api
+  class << self
+    def update_config(current, new)
+      current.merge(new)
+    end
+
+    def default_config
+      {wax: true}
+    end
+
+    def config_schema
+      schema = []
+      schema << { name: 'wax',
+                  type: 'boolean',
+                  default: true,
+                  description: 'Whether to apply wax (true) or buff the wax off (false)'}
+      schema
+    end
+  end
+end
+```
