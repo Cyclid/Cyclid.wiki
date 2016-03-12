@@ -61,21 +61,21 @@ The plugin Base class implements the following methods:
 
 ## get_config
 
-org : **Required** : The organization to retrieve the configuration for.
+* org : **Required** : The organization to retrieve the configuration for.
 
 Retrieves the plugin config for the given organization from the database. If no configuration exists yet, creates a new entry in the database. The new database entry contains the data returned by default_config.
 
 ## set_config
 
-new_config : **Required** : Updated configuration data.
-org : **Required** : The organization to store the configuration for.
+* new_config : **Required** : Updated configuration data.
+* org : **Required** : The organization to store the configuration for.
 
 Merges the new configuration data with the current configuration and stores it in the database. The configuration is merged by calling update_config with a copy of the current and new configurations.
 
 ## update_config
 
-current : **Required** : A copy of the current plugin configuration data.
-new : **Required** : The new configuration to be applied.
+* current : **Required** : A copy of the current plugin configuration data.
+* new : **Required** : The new configuration to be applied.
 
 Validates the new configuration data and merges it with the current data. The method can implement logic for each configuration item; I.e a single item which can only have a single entry will be over-written, but a list may have new entries appended to it.
 
