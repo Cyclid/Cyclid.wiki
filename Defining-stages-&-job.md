@@ -92,6 +92,12 @@ _Examples_
          "cmake"
       ]
    },
+   "sources": [
+      {
+         "type": "git",
+         "url": "https://github.com/example/Project.git"
+      }
+   ],
    "stages": [
       {
         "name": "prepare",
@@ -125,6 +131,10 @@ _Examples_
     packages: 
       - "build-essential"
       - "cmake"
+  sources:
+    -
+      type: git
+      url: "https://github.com/example/Project.git"
   stages: 
     - 
       name: "prepare"
