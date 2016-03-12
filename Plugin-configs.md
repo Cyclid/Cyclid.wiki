@@ -2,7 +2,7 @@ Plugin configs provide a mechanism for Plugins to create & store their own confi
 
 The Plugin configuration also provides an API that can be used to get & set the configuration for each plugin.
 
-## API
+# API
 
 The plugin config API provides two endpoints: one to GET the plugin configuration, and one to PUT the plugin configuration. For example:
 ```
@@ -10,6 +10,8 @@ $ curl -u admin http://api.dev.cyclid.io/organizations/test/configs/api/github
 {"id":1,"plugin":"github","version":"1.0.0","config":{"repository_tokens":[{"url":"http://github.com/example/Project","token":"abcdefg"},{"url":"http://github.com/example/Other","token":"uvwxyz"}],"hmac_secret":null},"organization_id":2,"schema":[{"name":"repository_tokens","type":"hash-list","description":"Repository OAuth tokens","default":[]},{"name":"hmac_secret","type":"string","description":"Github HMAC signing secret","default":null}]}
 ```
 The data includes some metadata about the plugin, the configuration data itself and a schema.
+
+If no config has yet been created for the plugin when an API call is made, a default configuration will be created and stored in the database.
 
 ## Configuration data schema
 
@@ -46,3 +48,43 @@ Currently defined data types are:
 * hash-list : A list (array) of objects.
 
 Other types may be added over time.
+
+# Implementation
+
+The plugin Base class implements the following methods:
+
+* get_config
+* set_config
+* update_config
+* default_config
+* config_schema
+
+## get_config
+
+org : **Required** : The organization to retrieve the configuration for.
+
+Retrieves the plugin config for the given organization from the database. If no configuration exists yet, creates a new entry in the database. The new database entry contains the data returned by default_config.
+
+## set_config
+
+new_config : **Required** : Updated configuration data.
+org : **Required** : The organization to store the configuration for.
+
+Merges the new configuration data with the current configuration and stores it in the database. The configuration is merged by calling update_config with a copy of the current and new configurations.
+
+## update_config
+
+current : **Required** : A copy of the current plugin configuration data.
+new : **Required** : The new configuration to be applied.
+
+Validates the new configuration data and merges it with the current data. The method can implement logic for each configuration item; I.e a single item which can only have a single entry will be over-written, but a list may have new entries appended to it.
+
+The merged configuration data is returned to set_config to be stored in the database.
+
+## default_config
+
+Returns a sensible default configuration, as a hash. The absolute minimum default is an empty hash.
+
+## config_schema
+
+Returns the schema definition for the configuration (See above), as a hash.
