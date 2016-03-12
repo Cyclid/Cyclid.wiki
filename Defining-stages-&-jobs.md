@@ -152,11 +152,23 @@ _Examples_
       on_failure: "failure"
       on_success: "success"
 ```
+## Sources
+
+* type : *Required* : The SCM system to use to obtain the source.
+
+Different SCM's may have different attributes.
+
+### Git
+
+* url : *Required* : Git URL to the remote repository. May be either an https:// or git:// URL.
+* token : _Optional_ : OAuth token to use for authentication with private Github repositories.
+* branch : _Optional_ : The remote branch to check out.
+
 ## Environment
 
 * os : *Required* : The base operating system name & version to use for the build host.
 
-Different OS's may have different optional environment attributes.
+Different OS's may have different attributes.
 
 ### Ubuntu & Debian
 
