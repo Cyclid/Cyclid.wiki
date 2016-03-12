@@ -61,6 +61,7 @@ Other arguments are passed as-is to the Action plugin and are therefore specific
 * name : *Required* : Name of the job.
 * version : _Optional_ : If no version is given, version will be 1.0.0.
 * environment : *Required*: Defines the build host environment (OS, additional packages etc.).
+* sources : _Optional_ : A list of sources to check out onto the build host.
 * stages : _Optional_ : A list of ad-hoc stages (Stages which are not predefined in the database).
 * sequence : *Required* : A list of actions to perform as part of the stage, listed in execution order.
 
