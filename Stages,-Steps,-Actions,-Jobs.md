@@ -14,16 +14,15 @@ environment:
   - cmake
   - ruby2.2
   - ruby2.2-dev
+sources:
+- type: git
+  url: https://github.com/example/Project.git
 stages:
 - name: 'Custom stage #1'
-  # Thinking about it, ad-hoc stages don't have versions as they'll be
-  # whatever is defined in the job at the time.
-  #version: 1.0.5
   steps:
   - action: command
     cmd: bundle install -p vendor/bundle
 - name: failure notification
-  #version: 2.1.3
   steps:
   - action: slack_notifier
     message: It's all gone Pete Tong
@@ -34,7 +33,6 @@ stages:
     - a_variable: 'thing'
       an_other_var: 'other thing'
 - name: success notification
-  #version: 2.0.0
   steps:
   - action: slack_notifier
     message: Yay, it worked!
@@ -53,10 +51,11 @@ job:
   on_success:
   - stage: success notification
 ```
-The Job has three main parts to it:
+The Job has our main parts to it:
 1. An Environment, which defines how the host which is used to run the job is configured.
-2. A series of Stages, which in turn have Steps, which define a list of Actions to be run.
-3. The Job itself, which is a series of Stages to be run and what to do next when each stage succeeds or fails.
+2. The Sources, which will be checked out onto the build host.
+3. A series of Stages, which in turn have Steps, which define a list of Actions to be run.
+4. The Job itself, which is a series of Stages to be run and what to do next when each stage succeeds or fails.
 
 Stages can either be previously defined Stages from the database, or defined "ad-hoc" in the Job. "Ad-hoc" stages and are not stored in the database. We'll skip Environments for now.
 
