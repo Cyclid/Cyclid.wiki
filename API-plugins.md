@@ -1,0 +1,1 @@
+API plugins can extend the core Cyclid API within their own namespace, and perform arbitrary actions.
