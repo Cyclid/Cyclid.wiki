@@ -144,3 +144,10 @@ _Examples_
 ## Environment
 
 os : *Required* : The base operating system name & version to use for the build host.
+
+Different OS's may have different optional environment attributes.
+
+### Ubuntu & Debian
+
+repos : _Optional_ : Additional apt repositories or PPAs to add to the build host prior to installing any packages.
+packages : _Optional_ : A list of additional packages to be installed on the build host prior to starting the build.
