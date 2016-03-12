@@ -15,6 +15,22 @@ The data includes some metadata about the plugin, the configuration data itself 
 
 Because each plugin has its own configuration data, the data is stored as JSON in a single database TEXT column; this means the configuration data itself is effectively schemaless. In order to allow clients to understand the configuration data presented by the plugin, the plugin configuration also includes a schema which describes it. This data can be used by the client E.g. a web UI can use the schema data to generate a form that the user can modify.
 
+```json
+"schema" : [
+   {
+      "type" : "hash-list",
+      "default" : [],
+      "description" : "Repository OAuth tokens",
+      "name" : "repository_tokens"
+   },
+   {
+      "type" : "string",
+      "default" : null,
+      "name" : "hmac_secret",
+      "description" : "Github HMAC signing secret"
+   }
+]
+```
 Each item in the schema data describes an entry in the configuration data:
 
 * name : **Required** : The JSON key name.
