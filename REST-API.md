@@ -37,6 +37,6 @@ The API can accept requests in either JSON or YAML format, and response bodies a
 
 The API returns a standard response body for POST, PUT & DELETE operations, or when an error is returned. The standard response body format is:
 ```json
-{"id": <response ID>, "message": "<response message>"}
+{"id": 999, "message": "<response message>"}
 ```
 The ID indicates the error type, and the message will be a human readable string which provides more information about the error. The standard response body is returned in addition to the HTTP error code; for example the API can return an HTTP 404 error with the standard response body of `{"id": 11, "message": "organization does not exist"}`
