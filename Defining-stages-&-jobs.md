@@ -61,6 +61,7 @@ Other arguments are passed as-is to the Action plugin and are therefore specific
 * name : **Required** : Name of the job.
 * version : _Optional_ : If no version is given, version will be 1.0.0.
 * environment : **Required** : Defines the build host environment (OS, additional packages etc.).
+* secrets : _Optional_ : A list of encrypted secrets to add to the job context.
 * sources : _Optional_ : A list of sources to check out onto the build host.
 * stages : _Optional_ : A list of ad-hoc stages (Stages which are not predefined in the database).
 * sequence : **Required** : A list of actions to perform as part of the stage, listed in execution order.
@@ -92,10 +93,14 @@ _Examples_
          "cmake"
       ]
    },
+   "secrets": {
+     "github_token": "NST5WwAL7b0JFjO94C9q3mv5F3jus69dBr6o9gwGUG177kk7Y/5spP5P+um+VyhrPwJ44WCuwhr7wCR/UiuBZvoq89tsYXg7uEtCJ9uJP18WHHCW9iguTLyXUxDSfWihP2fPHvEka+8K8A2r1Z0FOvZjXSw4+E/COdUdWLQp4GQTHeRvZGV8FS/onoz5V/SYvozHkH6+tw+ZH0k4mkMKVGBl+VPH+RV4PbL9UfhY4/8ZMoaiSLiWg469a49W80qcimnfR3AP+v6vronoHg+d5mqWH+i0LpUeavMzoQnocQmD7axBs+lfVOKbKa2dPwPxLBdaxs2LPhL+ETwDMWCwaw=="
+   },
    "sources": [
       {
          "type": "git",
-         "url": "https://github.com/example/Project.git"
+         "url": "https://github.com/example/Project.git",
+         "token": "%{github_token}"
       }
    ],
    "stages": [
@@ -131,10 +136,13 @@ _Examples_
     packages: 
       - "build-essential"
       - "cmake"
+  secrets:
+    github_token: "NST5WwAL7b0JFjO94C9q3mv5F3jus69dBr6o9gwGUG177kk7Y/5spP5P+um+VyhrPwJ44WCuwhr7wCR/UiuBZvoq89tsYXg7uEtCJ9uJP18WHHCW9iguTLyXUxDSfWihP2fPHvEka+8K8A2r1Z0FOvZjXSw4+E/COdUdWLQp4GQTHeRvZGV8FS/onoz5V/SYvozHkH6+tw+ZH0k4mkMKVGBl+VPH+RV4PbL9UfhY4/8ZMoaiSLiWg469a49W80qcimnfR3AP+v6vronoHg+d5mqWH+i0LpUeavMzoQnocQmD7axBs+lfVOKbKa2dPwPxLBdaxs2LPhL+ETwDMWCwaw=="
   sources:
     -
       type: git
       url: "https://github.com/example/Project.git"
+      token: "%{github_token}"
   stages: 
     - 
       name: "prepare"
