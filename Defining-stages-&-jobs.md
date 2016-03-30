@@ -163,14 +163,14 @@ _Examples_
 
 ## Secrets
 
-* key : *Required* : The name of the secret. The secret will be decoded and added to the job context using the key as its name.
-* value: *Required* : The encrypted secret. The secret must be encrypted with the organization's public RSA key.
+* key : **Required** : The name of the secret. The secret will be decoded and added to the job context using the key as its name.
+* value: **Required** : The encrypted secret. The secret must be encrypted with the organization's public RSA key.
 
 You can define as many secret key:value pairs as you require, provided the key is unique.
 
 ## Sources
 
-* type : *Required* : The SCM system to use to obtain the source.
+* type : **Required** : The SCM system to use to obtain the source.
 
 Different SCM's may have different attributes.
 
