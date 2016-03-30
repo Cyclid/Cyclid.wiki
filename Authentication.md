@@ -28,17 +28,6 @@ Authorization: Token [user]:[token]
 ```
 Currently, the 'token' is just the `User.secret` data sent in plain text (hence why it is wildely insecure!)
 
-# Getting started
-```
-$ rbenv install 2.3.0
-$ bundle install --path vendor/bundle
-$ bundle exec rake db:migrate
-$ bundle exec test/db-loader.rb
-```
-Then start Webrick with either `bundle exec rake rackup` or `bundle exec rake guard`.
-
-You can use curl or wget with HTTP Basic authentication, or the `test/hmac-test.rb` command for GET's using HMAC authentication.
-
 ## Examples
 ```
 $ curl -v -X GET -u admin http://localhost:9292/organizations
