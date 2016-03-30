@@ -1,0 +1,7 @@
+[API plugins](https://github.com/Liqwyd/Cyclid/wiki/API-plugins)
+[Authentication](https://github.com/Liqwyd/Cyclid/wiki/Authentication)
+[Defining stages & jobs](https://github.com/Liqwyd/Cyclid/wiki/Defining-stages-&-jobs)
+[Jobs, JobRecords, LogBuffers, Notifiers, Callbacks](https://github.com/Liqwyd/Cyclid/wiki/Jobs,-JobRecords,-LogBuffers,-Notifiers,-Callbacks)
+[Plugin configs](https://github.com/Liqwyd/Cyclid/wiki/Plugin-configs)
+[Plugins](https://github.com/Liqwyd/Cyclid/wiki/Plugins)
+[Stages, Steps, Actions, Jobs](https://github.com/Liqwyd/Cyclid/wiki/Stages,-Steps,-Actions,-Jobs)
