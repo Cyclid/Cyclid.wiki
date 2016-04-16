@@ -28,7 +28,14 @@ You'll probably want to run Cyclid behind a reverse proxy, through an applicatio
 
 # Process
 
-1. Install Cyclid
+These instructions assume you are installing Cyclid on an Ubuntu 14.04 machine, with the Brightbox RubyNG PPA enabled.
+
+1. Install the dependencies for installing the Gems that Cyclid requires:
 ```
-$ gem install cyclid -s http://rubygems.cyclid.io
+$ sudo apt-get install ruby2.3 ruby2.3-dev build-essential cmake mysql-client libmysqlclient-dev
 ```
+2. Install Cyclid:
+```
+$ sudo gem install cyclid -s http://rubygems.cyclid.io
+```
+Rubygems will install the Ruby dependencies for Cyclid automatically, which may include building native extensions for certain Gems.
