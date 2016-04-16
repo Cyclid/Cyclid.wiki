@@ -2,7 +2,7 @@
 
 * A machine running Linux. Cyclid has been developed to run on Ubuntu 14.04, but other distributions and versions should work just as well.
 * Ruby 2.x. Cyclid has been developed against Ruby 2.3 but any 2.x version should work. If you use Ubuntu you might want to to consider installing Ruby 2.3 from the [Brightbox RubyNG PPA](https://www.brightbox.com/docs/ruby/ubuntu/).
-* A SQL database. Cyclid uses ActiveRecord, so in theory any database that is supported by ActiveRecord should work. I use MySQL so these instructions reflect that.
+* A SQL database. Cyclid uses ActiveRecord, so in theory any database that is supported by ActiveRecord should work. I use MySQL so these instructions reflect that. You'll need a new (empty) database and a user which has create & update permissions.
 
 # Dependencies
 
@@ -46,15 +46,13 @@ These instructions assume you are installing Cyclid on an Ubuntu 14.04 machine, 
 
     The configuration file specifies the database connection and a few configuration options to use:
 
-        database: mysql://<username>:<password>@<server>/cyclid
+        database: mysql://<username>:<password>@<server>/<database>
         log: stderr
         dispatcher: local
         builder: mist
 
-    Replace the MySQL username, password & hostname with ones suitable for your database server. The user should have create & update privileges. The database name used here is 'cyclid', but can be any name. The database should already exist on the server (I.e. `create database cyclid;` should already have been run).
+    Replace the MySQL username, password & hostname with ones suitable for your database server. The user should have create & update privileges. The database should already exist on the server (I.e. `create database <database>;` should already have been run).
 4.  Create the Cyclid database:
-
-    **Note**: Need to actually add the `db/init.rb` & `db/schema.rb` into the Gem and give them a suitable name!
 
         $ cyclid-db-init
 
