@@ -28,4 +28,7 @@ You'll probably want to run Cyclid behind a reverse proxy, through an applicatio
 
 # Process
 
-adsd
+1. Install Cyclid
+```
+$ gem install cyclid -s http://rubygems.cyclid.io
+```
