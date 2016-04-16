@@ -1,0 +1,19 @@
+# Prerequisites
+
+* A machine running Linux. Cyclid has been developed to run on Ubuntu 14.04, but other distributions and versions should work just as well.
+* Ruby 2.x. Cyclid has been developed against Ruby 2.3 but any 2.x version should work. If you use Ubuntu you might want to to consider installing Ruby 2.3 from the [Brightbox RubyNG PPA](https://www.brightbox.com/docs/ruby/ubuntu/).
+* A SQL database. Cyclid uses ActiveRecord, so in theory any database that is supported by ActiveRecord should work. I use MySQL so these instructions will focus on that.
+
+# Dependencies
+
+Cyclid itself has some dependencies. Some it can install & configure itself, some will require you to install & configure them.
+
+* [Sidekiq|http://sidekiq.org/]
+** Redis server
+* [Mist|https://github.com/Liqwyd/Mist]
+
+In addition you'll probably want to run Cyclid behind a reverse proxy, through an application server. These instructions cover installing & configuring Cyclid under Nginx & [Unicorn|https://unicorn.bogomips.org/].
+
+# Process
+
+adsd
