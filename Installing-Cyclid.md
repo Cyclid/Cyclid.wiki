@@ -33,6 +33,7 @@ These instructions assume you are installing Cyclid on an Ubuntu 14.04 machine, 
 1.  Install the dependencies for installing the Gems that Cyclid requires:
 
         $ sudo apt-get install ruby2.3 ruby2.3-dev build-essential cmake mysql-client libmysqlclient-dev redis-server
+        $ sudo mkdir -p /var/lib/cyclid /var/run/cyclid
 2.  Install Cyclid:
 
         $ sudo gem install cyclid -s http://rubygems.cyclid.io
@@ -62,4 +63,88 @@ These instructions assume you are installing Cyclid on an Ubuntu 14.04 machine, 
         Admin secret: fe150f3939ed0419f32f8079482380f5cc54885a381904c15d861e8dc5989286
         Admin password: 9u%Y5ySl
 
-    *Make a note of the secret & password* as you will require them to connect to Cyclid!
+    **Make a note of the secret & password** as you will require them to log in to Cyclid!
+5.  Create a file that Sidekiq can load & run:
+
+        $ echo "require 'cyclid'" | sudo tee /var/lib/cyclid/sidekiq.rb
+
+    Now start Sidekiq:
+
+        $ sudo sidekiq -e production -d -P /var/run/cyclid/sidekiq.pid -L /var/log/sidekiq.log -r /var/lib/cyclid/sidekiq.rb
+
+## Installing & configuring Cyclid under Unicorn & Nginx
+
+Cyclid is a Ruby Sinatra application and can be run under any Rack application server. The following instructions cover configuring Cyclid to run with the Unicorn application server with Nginx as a reverse proxy.
+
+1.  Install Unicorn & Nginx:
+
+        $ sudo apt-get install nginx
+        $ sudo gem install unicorn
+
+2.  Create a Rack configuration file for Unicorn:
+
+        $ sudo vim /var/lib/cyclid/config.ru
+
+    This is a standard Rack configuration file. The most basic configuration for Cyclid is:
+
+        require 'sinatra'
+        require 'cyclid'
+
+        run Cyclid::API::App
+
+3.  Create the Unicorn configuration file:
+
+        $ sudo vim /var/lib/cyclid/unicorn.rb
+
+        working_directory "/var/lib/cyclid"
+        pid "/var/run/unicorn.pid"
+
+        stderr_path "/var/log/unicorn.log"
+        stdout_path "/var/log/unicorn.log"
+
+        listen "/var/run/unicorn.cyclid.sock"
+
+        worker_processes 4
+        timeout 10
+
+4.  Start Unicorn:
+
+        $ sudo unicorn -D -c /var/lib/cyclid/unicorn.rb
+
+5.  Configure Nginx to act as a reverse proxy to Unicorn:
+
+        $ sudo vim /etc/nginx/sites-available/cyclid
+
+        upstream app {
+          server unix:/var/run/unicorn.cyclid.sock fail_timeout=0;
+        }
+
+        server {
+          listen 80;
+          server_name cyclid.example.com;
+          root /var/lib/cyclid;
+          try_files $uri @app;
+
+          location @app {
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header Host $http_host;
+            proxy_redirect off;
+            proxy_pass http://app;
+          }
+
+          error_page 500 502 503 504 /500.html;
+          client_max_body_size 4G;
+          keepalive_timeout 10;
+        }
+
+6.  Enable the Nginx configuration & restart Nginx:
+
+        $ sudo rm /etc/nginx/sites-enabled/default
+        $ sudo ln -s /etc/nginx/sites-available/cyclid /etc/nginx/sites-enabled/cyclid
+        $ sudo service nginx restart
+
+You should now be able to configure your client to connect to the server, using the admin password & secret that were provided when you created the database.
+
+# Notes
+
+You may want to run Sidekiq & Unicorn under a process supervisor, rather than starting them directly as daemons. I prefer [Runit](http://smarden.org/runit/) for this but any process supervisor or init scheme should work.
