@@ -32,9 +32,34 @@ These instructions assume you are installing Cyclid on an Ubuntu 14.04 machine, 
 
 1.  Install the dependencies for installing the Gems that Cyclid requires:
 
-        $ sudo apt-get install ruby2.3 ruby2.3-dev build-essential cmake mysql-client libmysqlclient-dev
+        $ sudo apt-get install ruby2.3 ruby2.3-dev build-essential cmake mysql-client libmysqlclient-dev redis-server
 2.  Install Cyclid:
 
         $ sudo gem install cyclid -s http://rubygems.cyclid.io
 
     Rubygems will install the Ruby dependencies for Cyclid automatically, which may include building native extensions for certain Gems.
+3.  Create the configuration file:
+
+        $ sudo mkdir /etc/cyclid
+        $ sudo vim /etc/cyclid/config
+
+    The configuration file specifies the database connection and a few configuration options to use:
+
+        database: mysql://<username>:<password>@<server>/cyclid
+        log: stderr
+        dispatcher: local
+        builder: mist
+
+    Replace the MySQL username, password & hostname with ones suitable for your database server. The user should have create & update privileges. The database name used here is 'cyclid', but can be any name. The database should already exist on the server (I.e. `create database cyclid;` should already have been run).
+4.  Create the Cyclid database:
+
+    **Note**: Need to actually add the `db/init.rb` & `db/schema.rb` into the Gem and give them a suitable name!
+
+        $ cyclid-db-init
+
+    The database schema will be populated and the initial Admin user & organization will be created. The initialization process will create a random password & HMAC secret for the Admin user and print them out at the end E.g.
+
+        Admin secret: fe150f3939ed0419f32f8079482380f5cc54885a381904c15d861e8dc5989286
+        Admin password: 9u%Y5ySl
+
+    *Make a note of the secret & password* as you will require them to connect to Cyclid!
