@@ -8,11 +8,11 @@
 
 Cyclid itself has some dependencies. Some it can install & configure itself, some will require you to install & configure them.
 
-* [Sidekiq|http://sidekiq.org/]
+* [Sidekiq](http://sidekiq.org/)
 ** Redis server
-* [Mist|https://github.com/Liqwyd/Mist]
+* [Mist](https://github.com/Liqwyd/Mist)
 
-In addition you'll probably want to run Cyclid behind a reverse proxy, through an application server. These instructions cover installing & configuring Cyclid under Nginx & [Unicorn|https://unicorn.bogomips.org/].
+In addition you'll probably want to run Cyclid behind a reverse proxy, through an application server. These instructions cover installing & configuring Cyclid under Nginx & [Unicorn](https://unicorn.bogomips.org/).
 
 # Process
 
