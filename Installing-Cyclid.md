@@ -12,7 +12,19 @@ Cyclid itself has some dependencies. Some it can install & configure itself, som
 * Redis server
 * [Mist](https://github.com/Liqwyd/Mist)
 
-In addition you'll probably want to run Cyclid behind a reverse proxy, through an application server. These instructions cover installing & configuring Cyclid under Nginx & [Unicorn](https://unicorn.bogomips.org/).
+## Sidekiq & Redis
+
+Sidekiq is used to run jobs in the background, and in turn depends on Redis to queue data. Cyclid does not use Redis directly.
+
+## Mist
+
+Mist is a simple container & virtual machine scheduler. The Mist Builder plugin for Cyclid uses a Mist server to create LXC containers or GCE virtual machine instances on its behalf.
+
+Other (future) plugins will not require Mist.
+
+## Application server
+
+You'll probably want to run Cyclid behind a reverse proxy, through an application server. These instructions cover installing & configuring Cyclid under Nginx & [Unicorn](https://unicorn.bogomips.org/).
 
 # Process
 
