@@ -6,3 +6,4 @@
 * [Plugins](https://github.com/Liqwyd/Cyclid/wiki/Plugins)
 * [Stages, Steps, Actions, Jobs](https://github.com/Liqwyd/Cyclid/wiki/Stages,-Steps,-Actions,-Jobs)
 * [REST API](https://github.com/Liqwyd/Cyclid/wiki/REST-API)
+* [Installing Cyclid](https://github.com/Liqwyd/Cyclid/wiki/Installing-Cyclid)
