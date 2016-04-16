@@ -18,9 +18,9 @@ Sidekiq is used to run jobs in the background, and in turn depends on Redis to q
 
 ## Mist
 
-Mist is a simple container & virtual machine scheduler. The Mist Builder plugin for Cyclid uses a Mist server to create LXC containers or GCE virtual machine instances on its behalf.
+Mist is a simple container & virtual machine scheduler which is used to create build hosts for use by Cyclid. Cyclid is a client, and you'll need to install & configure the Mist server separately (although if you like, you can run the Mist server on the same machine as Cyclid).
 
-Other (future) plugins will not require Mist.
+Follow the instructions for [installing Mist](https://github.com/Liqwyd/Mist/wiki/Installing-Mist).
 
 ## Application server
 
@@ -69,12 +69,6 @@ These instructions assume you are installing Cyclid on an Ubuntu 14.04 machine, 
     Now start Sidekiq:
 
         $ sudo sidekiq -e production -d -P /var/run/cyclid/sidekiq.pid -L /var/log/sidekiq.log -r /var/lib/cyclid/sidekiq.rb
-
-## Mist
-
-Mist is a simple container & virtual machine scheduler which is used to create build hosts for use by Cyclid. Cyclid is a client, and you'll need to install & configure the Mist server separately (although if you like, you can run the Mist server on the same machine as Cyclid).
-
-Follow the instructions for [installing Mist](https://github.com/Liqwyd/Mist/wiki/Installing-Mist).
 
 ## Installing & configuring Cyclid under Unicorn & Nginx
 
