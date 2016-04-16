@@ -70,6 +70,12 @@ These instructions assume you are installing Cyclid on an Ubuntu 14.04 machine, 
 
         $ sudo sidekiq -e production -d -P /var/run/cyclid/sidekiq.pid -L /var/log/sidekiq.log -r /var/lib/cyclid/sidekiq.rb
 
+## Mist
+
+Mist is a simple container & virtual machine scheduler which is used to create build hosts for use by Cyclid. Cyclid is a client, and you'll need to install & configure the Mist server separately (although if you like, you can run the Mist server on the same machine as Cyclid).
+
+Follow the instructions for [installing Mist](https://github.com/Liqwyd/Mist/wiki/Installing-Mist).
+
 ## Installing & configuring Cyclid under Unicorn & Nginx
 
 Cyclid is a Ruby Sinatra application and can be run under any Rack application server. The following instructions cover configuring Cyclid to run with the Unicorn application server with Nginx as a reverse proxy.
