@@ -107,7 +107,7 @@ Cyclid is a Ruby Sinatra application and can be run under any Rack application s
 
 4.  Start Unicorn:
 
-        $ sudo unicorn -D -c /var/lib/cyclid/unicorn.rb
+        $ sudo unicorn -D -E production -c /var/lib/cyclid/unicorn.rb
 
 5.  Configure Nginx to act as a reverse proxy to Unicorn:
 
