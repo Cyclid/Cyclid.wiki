@@ -1,4 +1,4 @@
-These instructions cover installing & configuring your own Cyclid server. If you don't want to go through the trouble of doing that, you might want to try out the Cyclid Vagrant instance instead.
+These instructions cover installing & configuring your own Cyclid server. If you don't want to go through the trouble of doing that, you might want to [try out the Cyclid Vagrant instance](http://cyclid.io/2016/05/04/cyclid-vagrant-box-now-available/) instead.
 
 # Prerequisites
 
