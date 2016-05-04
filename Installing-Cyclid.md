@@ -1,3 +1,5 @@
+These instructions cover installing & configuring your own Cyclid server. If you don't want to go through the trouble of doing that, you might want to try out the Cyclid Vagrant instance instead.
+
 # Prerequisites
 
 * A machine running Linux. Cyclid has been developed to run on Ubuntu 14.04, but other distributions and versions should work just as well.
